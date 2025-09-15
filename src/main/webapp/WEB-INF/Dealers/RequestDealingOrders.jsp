@@ -117,6 +117,15 @@
             <form action="save_order" method="post">
                 
                
+               <%
+    String dealerName = (String) session.getAttribute("username");
+%>
+<div class="form-group">
+    <label>Dealer Name</label>
+    <input type="text" name="dealername" value="<%= dealerName %>" readonly>
+    <!-- OR hide completely -->
+    <!-- <input type="hidden" name="dealername" value="<%= dealerName %>"> -->
+</div>
 
                 <div class="form-group">
                     <label>Order Date</label>
@@ -152,6 +161,13 @@
                 </div>
 
                 <button type="submit" class="btn-submit">✅ Submit Order</button>
+                <a href="${pageContext.request.contextPath}/BackToDealerDashBoard" 
+   style="position:absolute;left:500px; padding:10px 20px; 
+          background-color:#00CFFF; color:#1B1B2F; text-decoration:none; 
+          border:none; border-radius:6px; cursor:pointer; font-size:16px; 
+          font-weight:bold; display:inline-block;">
+    ⬅ Back
+</a>
             </form>
         </div>
     </div>

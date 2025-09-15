@@ -13,14 +13,17 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 
 import com.myPack.Dao.Product_Order;
+import com.myPack.Dao.ResisterAdmin;
 import com.myPack.Dao.ResisterDealerDao;
+import com.myPack.Model.AdminResister;
 import com.myPack.Model.DealerModel;
 import com.myPack.Model.My_Product_Order;
 
 @WebServlet({ "/RegisterServlet", "/Managedealers", "/UpdateDealerStatus", "/UpdateOrderServletByAdmin",
-		"/requestAcceptByAdmin" })
+		"/requestAcceptByAdmin", "/SeeDealerOredrs", "/MyregisterAdmins", "/Adminmanage", "/UpdateAdminStatus", })
 public class AdminController extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
@@ -37,9 +40,21 @@ public class AdminController extends HttpServlet {
 			request.getRequestDispatcher("/WEB-INF/AdminPages/Managedealers.jsp").forward(request, response);
 		} else if (mychoose.equals("/requestAcceptByAdmin")) {
 			Product_Order productOrder = new Product_Order();
-			List<My_Product_Order> dealerOrders = productOrder.showDealerOrders();
+			List<My_Product_Order> dealerOrders = productOrder.showDealerOrderstoAdmin();
 			request.setAttribute("dealersField1", dealerOrders);
 			request.getRequestDispatcher("/WEB-INF/AdminPages/AcceptDealersOrder.jsp").forward(request, response);
+		} else if (mychoose.equals("/SeeDealerOredrs")) {
+			Product_Order productOrder = new Product_Order();
+			HttpSession session = request.getSession(false);
+			String dealerName = (String) session.getAttribute("username");
+			List<My_Product_Order> dealerOrders = productOrder.showDealerOrders(dealerName);
+			request.setAttribute("dealersField2", dealerOrders);
+			request.getRequestDispatcher("/WEB-INF/Dealers/ViewOrdersDealer.jsp").forward(request, response);
+		} else if (mychoose.equals("/Adminmanage")) {
+			ResisterAdmin dao = new ResisterAdmin();
+			List<AdminResister> adminList = dao.fetchAllAdmins();
+			request.setAttribute("adminList", adminList);
+			request.getRequestDispatcher("/WEB-INF/AdminPages/Adminmanage.jsp").forward(request, response);
 		}
 
 	}
@@ -73,20 +88,47 @@ public class AdminController extends HttpServlet {
 				rs = pstmt.executeQuery();
 
 				if ("admin".equalsIgnoreCase(role)) {
+
 					System.out.println("request add into admin. role=" + role);
 
 					if (rs.next()) {
 						request.getRequestDispatcher("/WEB-INF/AdminPages/AdminDashBoard.jsp").forward(request,
 								response);
 					} else {
-						request.setAttribute("errorMessage", "Invalid username or password");
-						request.getRequestDispatcher("/WEB-INF/AdminPages/dashBoard.jsp").forward(request, response);
+						{
+							request.getRequestDispatcher("/WEB-INF/AdminPages/dashBoard.jsp").forward(request,
+									response);
+						}
 					}
-				} else if ("dealer".equalsIgnoreCase(role)) {
+
+				}
+
+				else if ("AddAdmin".equalsIgnoreCase(role)) {
+					System.out.println("request add into admin. role=" + role);
+					PreparedStatement pttt = con
+							.prepareStatement("select status from AdditionalAdmin where username=? and password=? ");
+					pttt.setString(1, uname);
+					pttt.setString(2, pass);
+
+					ResultSet rssResultSet = pttt.executeQuery();
+					if (rssResultSet.next()) {
+						String statuscheck = rssResultSet.getString("status");
+						if (statuscheck.equalsIgnoreCase("Approved")) {
+							RequestDispatcher rd = request.getRequestDispatcher("/WEB-INF/AdminPages/AddAdmin.jsp");
+							rd.forward(request, response);
+						} else {
+							request.getRequestDispatcher("/WEB-INF/AdminPages/dashBoard.jsp").forward(request,
+									response);
+						}
+					}
+				}
+
+				else if ("dealer".equalsIgnoreCase(role)) {
 					System.out.println("request add into admin. role=" + role);
 
 					PreparedStatement pstmt1 = con.prepareStatement(
 							" select status from dealers where  DealerName = ? and password_hash =? ");
+
 					pstmt1.setString(1, uname);
 					pstmt1.setString(2, pass);
 
@@ -94,6 +136,10 @@ public class AdminController extends HttpServlet {
 					if (rs1.next()) {
 						String verify = rs1.getString("status");
 						if (verify.equalsIgnoreCase("Approved")) {
+							// for identify the perticylar user.
+							HttpSession session = request.getSession();
+							session.setAttribute("username", uname);
+
 							RequestDispatcher rd = request.getRequestDispatcher("/WEB-INF/Dealers/DealerdashBoard.jsp");
 							rd.forward(request, response);
 						} else {
@@ -126,7 +172,9 @@ public class AdminController extends HttpServlet {
 				} catch (Exception ignore) {
 				}
 			}
-		} else if (choose.equals("/UpdateDealerStatus")) {
+		} else if (choose.equals("/UpdateDealerStatus"))
+
+		{
 			String email = request.getParameter("email");
 			String status = request.getParameter("status");
 
@@ -153,7 +201,41 @@ public class AdminController extends HttpServlet {
 
 			}
 
-		} else if (choose.equals("/UpdateOrderServletByAdmin")) {
+		}
+
+		else if (choose.equals("/UpdateAdminStatus")) {
+			String email = request.getParameter("email");
+			String status = request.getParameter("status");
+			if (status.equalsIgnoreCase("Approved")) {
+				ResisterAdmin dao = new ResisterAdmin();
+				boolean updated = dao.UpdateAdminList(email, status);
+
+				if (updated) {
+					System.out.println(email + status);
+				} else {
+					System.out.println(email + status);
+				}
+				List<AdminResister> adminList = dao.fetchAllAdmins();
+				request.setAttribute("adminList", adminList);
+
+				response.sendRedirect("Adminmanage");
+
+			} else if (status.equalsIgnoreCase("Rejected")) {
+				ResisterAdmin dao = new ResisterAdmin();
+				boolean y = dao.DeleteAdmins(email);
+				if (y) {
+					System.out.println("deleted successfully");
+				} else {
+					System.out.println("deletion block is not working .");
+				}
+
+				response.sendRedirect("Adminmanage");
+
+			}
+
+		}
+
+		else if (choose.equals("/UpdateOrderServletByAdmin")) {
 			int pid = Integer.parseInt(request.getParameter("product_id"));
 			/* int oid = Integer.parseInt(request.getParameter("order_id")); */
 			String status = request.getParameter("status");
@@ -182,6 +264,23 @@ public class AdminController extends HttpServlet {
 			}
 			response.sendRedirect("requestAcceptByAdmin");
 
+		}
+
+		else if (choose.equals("/MyregisterAdmins")) {
+			String uname = request.getParameter("username");
+			String email = request.getParameter("email");
+			String password = request.getParameter("password");
+
+			AdminResister adminResister1 = new AdminResister();
+			adminResister1.setUsername(uname);
+			adminResister1.setEmail(email);
+			adminResister1.setPassword(password);
+
+			ResisterAdmin admin = new ResisterAdmin();
+			admin.saveAdminResister(adminResister1);
+
+			RequestDispatcher rdd = request.getRequestDispatcher("/WEB-INF/AdminPages/dashBoard.jsp");
+			rdd.forward(request, response);
 		}
 	}
 }

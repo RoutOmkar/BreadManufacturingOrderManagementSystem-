@@ -14,7 +14,7 @@ public class Product_Order {
 
 		String sqlQuery = "INSERT INTO orders (" + "order_date, " + "delivery_date, " + "product_id, "
 				+ "product_name, " + "quantity, " + "unit_price, " + "total_amount, " + "delivery_address, "
-				+ "special_instructions" + ") VALUES (?,?,?,?,?,?,?,?,?);";
+				+ "special_instructions, " + "DealerName" + ") VALUES (?,?,?,?,?,?,?,?,?,?);";
 
 		try (Connection connection = DB_Connection.getConnection()) {
 			PreparedStatement pstmt = connection.prepareStatement(sqlQuery);
@@ -27,6 +27,7 @@ public class Product_Order {
 			pstmt.setDouble(7, product_Order.getTotal_amount());
 			pstmt.setString(8, product_Order.getDelivery_address());
 			pstmt.setString(9, product_Order.getSpecial_instructions());
+			pstmt.setString(10, product_Order.getDealerName());
 			int a = pstmt.executeUpdate();
 
 			return a > 0;
@@ -38,15 +39,55 @@ public class Product_Order {
 		return false;
 	}
 
-	public List<My_Product_Order> showDealerOrders() {
+	public List<My_Product_Order> showDealerOrders(String dealername) {
 
 		List<My_Product_Order> myproductlistList = new ArrayList<My_Product_Order>();
-		String myquery = "select * from orders;";
+		String myquery = "select * from orders where DealerName= ?";
+
 		try (Connection connection = DB_Connection.getConnection()) {
 			PreparedStatement x = connection.prepareStatement(myquery);
+
+			x.setString(1, dealername);
 			ResultSet rSet = x.executeQuery();
 			while (rSet.next()) {
 				My_Product_Order my = new My_Product_Order();
+
+				my.setOrder_id(rSet.getInt("order_id"));
+				my.setOrder_date(rSet.getString("order_date"));
+				my.setDelivery_date(rSet.getString("delivery_date"));
+				my.setProduct_id(rSet.getInt("product_id"));
+				my.setProduct_name(rSet.getString("product_name"));
+				my.setQuantity(rSet.getInt("quantity"));
+
+				my.setUnit_price(rSet.getDouble("unit_price"));
+				my.setTotal_amount(rSet.getDouble("total_amount"));
+				/* my.setStatus(rSet.getString("status")); */
+				my.setDelivery_address(rSet.getString("delivery_address"));
+				my.setSpecial_instructions(rSet.getString("special_instructions"));
+				my.setStatus(rSet.getString("status"));
+
+				myproductlistList.add(my);
+			}
+
+		} catch (Exception ew) {
+			ew.printStackTrace();
+		}
+		return myproductlistList;
+
+	}
+
+	public List<My_Product_Order> showDealerOrderstoAdmin() {
+
+		List<My_Product_Order> myproductlistList = new ArrayList<My_Product_Order>();
+		String myquery = "select * from orders ;";
+
+		try (Connection connection = DB_Connection.getConnection()) {
+			PreparedStatement x = connection.prepareStatement(myquery);
+
+			ResultSet rSet = x.executeQuery();
+			while (rSet.next()) {
+				My_Product_Order my = new My_Product_Order();
+
 				my.setOrder_id(rSet.getInt("order_id"));
 				my.setOrder_date(rSet.getString("order_date"));
 				my.setDelivery_date(rSet.getString("delivery_date"));

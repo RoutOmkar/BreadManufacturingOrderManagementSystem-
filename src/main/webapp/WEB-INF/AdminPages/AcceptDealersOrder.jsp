@@ -139,6 +139,13 @@
                <% } %>
             </tbody>
         </table>
+         <a href="${pageContext.request.contextPath}/BackToAdminDashboard" 
+   style="position:absolute;left:12px;margin-top:25px; padding:10px 20px; 
+          background-color:#00CFFF; color:#1B1B2F; text-decoration:none; 
+          border:none; border-radius:6px; cursor:pointer; font-size:16px; 
+          font-weight:bold; display:inline-block;">
+    ⬅ Back
+</a>
     </div>
 </div>
 

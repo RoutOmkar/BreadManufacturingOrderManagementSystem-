@@ -380,29 +380,15 @@
         </div>
         
         <nav>
-            <button class="sidebar-nav" onclick="navigateTo('dashboard')">
-                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                </svg>
-                Dashboard
-            </button>
-            <button class="sidebar-nav" onclick="navigateTo('dealers')">
-                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="9" cy="7" r="4"></circle>
-                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                </svg>
-                Dealers
-            </button>
-            <button class="sidebar-nav" onclick="navigateTo('orders')">
+           
+          
+            <button class="sidebar-nav" onclick="window.location.href='<%=request.getContextPath()%>/Adminmanage'">
                 <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="9" cy="21" r="1"></circle>
                     <circle cx="20" cy="21" r="1"></circle>
                     <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
                 </svg>
-                Orders
+                Manage Admins
             </button>
             <button class="sidebar-nav" onclick="window.location.href='<%=request.getContextPath()%>/requestAcceptByAdmin'">
                 <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -417,23 +403,16 @@
     Manage Dealers
 </button>
 
-       <button class="sidebar-nav" onclick="window.location.href='<%=request.getContextPath()%>/myaddDealers'">
-    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"></polyline>
-    </svg>
-    Add Dealer
-</button>
-
+      
             
             <div class="sidebar-divider">
-                <button class="sidebar-nav" onclick="logout()">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                        <polyline points="16,17 21,12 16,7"></polyline>
-                        <line x1="21" y1="12" x2="9" y2="12"></line>
-                    </svg>
-                    Logout
-                </button>
+                <a href="${pageContext.request.contextPath}/BackToLoginPage" 
+   style="position:absolute;left:22px; padding:10px 20px; 
+          background-color:#00CFFF; color:#1B1B2F; text-decoration:none; 
+          border:none; border-radius:6px; cursor:pointer; font-size:16px; 
+          font-weight:bold; display:inline-block;">
+    ⬅ Logout
+</a>
             </div>
         </nav>
     </div>

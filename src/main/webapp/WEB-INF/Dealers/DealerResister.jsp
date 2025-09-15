@@ -107,7 +107,7 @@
 <body>
 
   <div class="container">
-    <h2>Register</h2>
+    <h2>Register Dealer</h2>
     <p>Create your dealer account</p>
 
     <form action="${pageContext.request.contextPath}/MyRegisterServlet" method="post">

@@ -60,6 +60,7 @@ public class DealerController extends HttpServlet {
 			String deliveryaddress = request.getParameter("deliveryAddress");
 			String instructions = request.getParameter("instructions");
 			String productname = request.getParameter("productName");
+			String dealername = request.getParameter("dealername");
 
 			My_Product_Order my_Product_Order = new My_Product_Order();
 			my_Product_Order.setOrder_date(orderdate);
@@ -71,9 +72,13 @@ public class DealerController extends HttpServlet {
 			my_Product_Order.setDelivery_address(deliveryaddress);
 			my_Product_Order.setSpecial_instructions(instructions);
 			my_Product_Order.setProduct_name(productname);
+			my_Product_Order.setDealerName(dealername);
 
 			Product_Order dao = new Product_Order();
 			dao.addDealerorders(my_Product_Order);
+
+			RequestDispatcher rdd = request.getRequestDispatcher("/WEB-INF/Dealers/RequestDealingOrders.jsp");
+			rdd.forward(request, response);
 
 		}
 

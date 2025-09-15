@@ -16,36 +16,6 @@
             color: #fff;
         }
 
-        /* Sidebar */
-        .sidebar {
-            width: 240px;
-            background: #1c1c2b;
-            color: white;
-            display: flex;
-            flex-direction: column;
-            padding: 20px 0;
-            position: fixed;
-            height: 100%;
-            box-shadow: 2px 0px 8px rgba(0,0,0,0.4);
-        }
-
-        .sidebar h2 {
-            text-align: center;
-            margin-bottom: 30px;
-            font-size: 20px;
-        }
-
-        .sidebar a {
-            padding: 12px 20px;
-            text-decoration: none;
-            color: white;
-            display: block;
-            transition: background 0.3s;
-        }
-
-        .sidebar a:hover {
-            background: #34495e;
-        }
 
         /* Main Content */
         .main-content {
@@ -159,16 +129,7 @@
 </head>
 <body>
 
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <h2>Dealer Panel</h2>
-        <a href="dashboard.jsp">🏠 Dashboard</a>
-        <a href="register.jsp">📝 Register</a>
-        <a href="create_order.jsp">➕ Create Order</a>
-        <a href="my_orders.jsp">📦 My Orders</a>
-        <a href="order_details.jsp">📑 Order Details</a>
-        <a href="track_order.jsp">📍 Track Order</a>
-    </div>
+   
 
     <!-- Main Content -->
     <div class="main-content">
@@ -209,8 +170,16 @@
                     <div class="circle">5</div>
                     <span>Delivered</span>
                 </div>
+                  
             </div>
         </div>
+        <a href="${pageContext.request.contextPath}/BackToDealerDashBoard" 
+   style="position:absolute;left:270px; padding:10px 20px; 
+          background-color:#00CFFF; color:#1B1B2F; text-decoration:none; 
+          border:none; border-radius:6px; cursor:pointer; font-size:16px; 
+          font-weight:bold; display:inline-block;">
+    ⬅ Back
+</a>
     </div>
 
 </body>

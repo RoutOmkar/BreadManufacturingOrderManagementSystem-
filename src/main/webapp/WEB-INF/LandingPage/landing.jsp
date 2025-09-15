@@ -522,7 +522,7 @@ section {
         </div>
 
         <div class="hero-image">
-           <img src="${pageContext.request.contextPath}/image/bakery.jpg" alt="Bread Manufacturing">
+           <img src="https://www.rolextins.com/wp-content/uploads/2024/02/Designer.jpeg" alt="Bread Manufacturing">
 
         </div>
     </section>

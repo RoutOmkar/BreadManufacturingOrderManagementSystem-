@@ -1,6 +1,16 @@
 package com.myPack.Model;
 
 public class My_Product_Order {
+	private String dealerName;
+
+	public String getDealerName() {
+		return dealerName;
+	}
+
+	public void setDealerName(String dealerName) {
+		this.dealerName = dealerName;
+	}
+
 	private int order_id;
 	private String order_date;
 	private String delivery_date;

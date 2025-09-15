@@ -135,7 +135,6 @@
     </style>
 </head>
 <body>
-
     <!-- Sidebar -->
     <div class="sidebar">
         <h2>🍞Dealer DashBoard</h2>
@@ -144,41 +143,55 @@
         <a href="${pageContext.request.contextPath}/DealerOredrs">➕ Create Order</a>
         
         <a href="${pageContext.request.contextPath}/SeeDealerOredrs">📑 view Requests</a>
-        <a href="track_order.jsp">📍 Track Order</a>
-        <a href="">🚪 Logout</a>
+        <a href="${pageContext.request.contextPath}/tracorder">📍 Track Order</a>
+        <a href="${pageContext.request.contextPath}/BackToLoginPage" 
+   style="position:absolute;left:22px; padding:10px 20px; 
+          background-color:#00CFFF; color:#1B1B2F; text-decoration:none; 
+          border:none; border-radius:6px; cursor:pointer; font-size:16px; 
+          font-weight:bold; display:inline-block;">
+    ⬅ Logout
+</a>
     </div>
 
     <!-- Main Content -->
     <div class="main-content">
-        <h1>Welcome, Dealer</h1>
-        <p>Monitor and manage your bread orders here.</p>
+  
+
+
+
+    
+        <%
+    String dealerName = (String) session.getAttribute("username");
+%>
+
+<h1>Welcome <%= dealerName %></h1>
 
         <!-- Cards -->
         <div class="card-container">
             <div class="card">
                 <h3>Total Orders</h3>
                 <p>120</p>
-                <img src="../image/total2.jpg" alt="total Orders">
+                <img src="https://images.unsplash.com/photo-1678384655747-afbfdc321a15?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="total Orders">
             </div>
             <div class="card">
                 <h3>Orders in Production</h3>
                 <p>45</p>
-                <img src="../image/production.jpg" alt="production Orders">
+                <img src="https://images.unsplash.com/photo-1621546397403-0169d586abd9?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="production Orders">
             </div>
             <div class="card">
                 <h3>Pending Orders</h3>
                 <p>10</p>
-                <img src="../image/pending.jpg" alt="Pending Orders">
+                <img src="https://images.unsplash.com/photo-1585735633320-d24595a213a1?q=80&w=3087&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Pending Orders">
             </div>
             <div class="card">
                 <h3>Completed Orders</h3>
                 <p>180</p>
-                <img src="../image/completed.jpg" alt="competed Orders">
+                <img src="https://plus.unsplash.com/premium_photo-1661499632664-bf7cb3b37252?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="competed Orders">
             </div>
             <div class="card">
                 <h3>Daily Orders</h3>
                 <p>350 Loaves</p>
-                <img src="../image/daily.jpg" alt="Daily Orders">
+                <img src="https://plus.unsplash.com/premium_photo-1661432968592-c88e7222e74a?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Daily Orders">
             </div>
         </div>
 

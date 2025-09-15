@@ -203,7 +203,7 @@ input:focus, select:focus {
 		<div class="menu-toggle" onclick="toggleMenu()">☰</div>
 		<ul id="menu">
 			<li><a href="<%=request.getContextPath()%>/DealerResister">Dealer</a></li>
-			<li><a href="nurseLogin.jsp">Admin</a></li>
+			<li><a href="<%=request.getContextPath()%>/ResisterAdminsPage">Admin</a></li>
 		</ul>
 	</nav>
 
@@ -224,6 +224,7 @@ input:focus, select:focus {
 					required>
 					<option value="admin">Admin</option>
 					<option value="dealer">Dealer</option>
+					<option value="AddAdmin">Additional Admin</option>
 				</select>
 
 
