@@ -100,6 +100,10 @@
       </div>
       <button type="submit" class="btn">Register</button>
     </form>
+        <div class="login-link"style="margin-top:10px;">
+   Already have an account? 
+   <a href="<%= request.getContextPath() %>/BackToLoginPage">Login</a>
+</div>
   </div>
 </body>
 </html>

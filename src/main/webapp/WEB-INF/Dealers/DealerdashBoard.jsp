@@ -12,6 +12,7 @@
             background: #1e1e2f;
             color: #fff;
             display: flex;
+            flex-direction: row;
         }
 
         /* Sidebar */
@@ -23,6 +24,7 @@
             position: fixed;
             top: 0;
             left: 0;
+            overflow-y: auto;
         }
 
         .sidebar h2 {
@@ -108,6 +110,7 @@
             background: #2a2f4f;
             padding: 20px;
             border-radius: 12px;
+            overflow-x: auto;
         }
 
         .recent-orders h2 {
@@ -118,6 +121,7 @@
             width: 100%;
             border-collapse: collapse;
             color: #ddd;
+            min-width: 400px;
         }
 
         table th, table td {
@@ -132,6 +136,53 @@
         table tr:nth-child(even) {
             background: #232946;
         }
+
+        /* 🔹 Responsive Design */
+        @media (max-width: 1024px) {
+            .main-content {
+                margin-left: 200px;
+                padding: 20px;
+            }
+            .sidebar {
+                width: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+            .sidebar a {
+                text-align: center;
+                padding: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-content h1 {
+                font-size: 22px;
+                text-align: center;
+            }
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+            table th, table td {
+                padding: 8px;
+                font-size: 13px;
+            }
+            .sidebar h2 {
+                font-size: 18px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -139,59 +190,51 @@
     <div class="sidebar">
         <h2>🍞Dealer DashBoard</h2>
         
-       
         <a href="${pageContext.request.contextPath}/DealerOredrs">➕ Create Order</a>
-        
-        <a href="${pageContext.request.contextPath}/SeeDealerOredrs">📑 view Requests</a>
+        <a href="${pageContext.request.contextPath}/SeeDealerOredrs">📑 View Requests</a>
         <a href="${pageContext.request.contextPath}/tracorder">📍 Track Order</a>
         <a href="${pageContext.request.contextPath}/BackToLoginPage" 
-   style="position:absolute;left:22px; padding:10px 20px; 
-          background-color:#00CFFF; color:#1B1B2F; text-decoration:none; 
-          border:none; border-radius:6px; cursor:pointer; font-size:16px; 
-          font-weight:bold; display:inline-block;">
-    ⬅ Logout
-</a>
+           style="margin:15px; display:block; padding:10px 20px; 
+                  background-color:#00CFFF; color:#1B1B2F; text-decoration:none; 
+                  border:none; border-radius:6px; cursor:pointer; font-size:16px; 
+                  font-weight:bold; text-align:center;">
+           ⬅ Logout
+        </a>
     </div>
 
     <!-- Main Content -->
     <div class="main-content">
-  
-
-
-
-    
         <%
-    String dealerName = (String) session.getAttribute("username");
-%>
-
-<h1>Welcome <%= dealerName %></h1>
+            String dealerName = (String) session.getAttribute("username");
+        %>
+        <h1>Welcome <%= dealerName %></h1>
 
         <!-- Cards -->
         <div class="card-container">
             <div class="card">
                 <h3>Total Orders</h3>
                 <p>120</p>
-                <img src="https://images.unsplash.com/photo-1678384655747-afbfdc321a15?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="total Orders">
+                <img src="https://images.unsplash.com/photo-1678384655747-afbfdc321a15?q=80&w=2940&auto=format&fit=crop" alt="total Orders">
             </div>
             <div class="card">
                 <h3>Orders in Production</h3>
                 <p>45</p>
-                <img src="https://images.unsplash.com/photo-1621546397403-0169d586abd9?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="production Orders">
+                <img src="https://images.unsplash.com/photo-1621546397403-0169d586abd9?q=80&w=2940&auto=format&fit=crop" alt="production Orders">
             </div>
             <div class="card">
                 <h3>Pending Orders</h3>
                 <p>10</p>
-                <img src="https://images.unsplash.com/photo-1585735633320-d24595a213a1?q=80&w=3087&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Pending Orders">
+                <img src="https://images.unsplash.com/photo-1585735633320-d24595a213a1?q=80&w=3087&auto=format&fit=crop" alt="Pending Orders">
             </div>
             <div class="card">
                 <h3>Completed Orders</h3>
                 <p>180</p>
-                <img src="https://plus.unsplash.com/premium_photo-1661499632664-bf7cb3b37252?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="competed Orders">
+                <img src="https://plus.unsplash.com/premium_photo-1661499632664-bf7cb3b37252?q=80&w=2940&auto=format&fit=crop" alt="Completed Orders">
             </div>
             <div class="card">
                 <h3>Daily Orders</h3>
                 <p>350 Loaves</p>
-                <img src="https://plus.unsplash.com/premium_photo-1661432968592-c88e7222e74a?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Daily Orders">
+                <img src="https://plus.unsplash.com/premium_photo-1661432968592-c88e7222e74a?q=80&w=2940&auto=format&fit=crop" alt="Daily Orders">
             </div>
         </div>
 
@@ -226,6 +269,5 @@
             </table>
         </div>
     </div>
-
 </body>
 </html>

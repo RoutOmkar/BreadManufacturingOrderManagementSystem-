@@ -23,7 +23,7 @@ import com.myPack.Model.DealerModel;
 import com.myPack.Model.My_Product_Order;
 
 @WebServlet({ "/RegisterServlet", "/Managedealers", "/UpdateDealerStatus", "/UpdateOrderServletByAdmin",
-		"/requestAcceptByAdmin", "/SeeDealerOredrs", "/MyregisterAdmins", "/Adminmanage", "/UpdateAdminStatus", })
+		"/requestAcceptByAdmin", "/SeeDealerOredrs", "/MyregisterAdmins", "/Adminmanage", "/UpdateAdminStatus" })
 public class AdminController extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
@@ -38,7 +38,9 @@ public class AdminController extends HttpServlet {
 			request.setAttribute("dealersField", dealerFetchList);
 
 			request.getRequestDispatcher("/WEB-INF/AdminPages/Managedealers.jsp").forward(request, response);
-		} else if (mychoose.equals("/requestAcceptByAdmin")) {
+		}
+
+		else if (mychoose.equals("/requestAcceptByAdmin")) {
 			Product_Order productOrder = new Product_Order();
 			List<My_Product_Order> dealerOrders = productOrder.showDealerOrderstoAdmin();
 			request.setAttribute("dealersField1", dealerOrders);
@@ -104,7 +106,7 @@ public class AdminController extends HttpServlet {
 				}
 
 				else if ("AddAdmin".equalsIgnoreCase(role)) {
-					System.out.println("request add into admin. role=" + role);
+					System.out.println("request add into Addadmin. role=" + role);
 					PreparedStatement pttt = con
 							.prepareStatement("select status from AdditionalAdmin where username=? and password=? ");
 					pttt.setString(1, uname);
@@ -120,6 +122,8 @@ public class AdminController extends HttpServlet {
 							request.getRequestDispatcher("/WEB-INF/AdminPages/dashBoard.jsp").forward(request,
 									response);
 						}
+					} else {
+						request.getRequestDispatcher("/WEB-INF/AdminPages/dashBoard.jsp").forward(request, response);
 					}
 				}
 
@@ -146,6 +150,8 @@ public class AdminController extends HttpServlet {
 							request.getRequestDispatcher("/WEB-INF/AdminPages/dashBoard.jsp").forward(request,
 									response);
 						}
+					} else {
+						request.getRequestDispatcher("/WEB-INF/AdminPages/dashBoard.jsp").forward(request, response);
 					}
 
 				}

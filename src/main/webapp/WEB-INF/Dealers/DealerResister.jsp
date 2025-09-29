@@ -136,8 +136,10 @@
     </form>
 
     <div class="login-link">
-      Already have an account? <a href="login.jsp">Login</a>
-    </div>
+   Already have an account? 
+   <a href="<%= request.getContextPath() %>/BackToLoginPage">Login</a>
+</div>
+
   </div>
 
 </body>
